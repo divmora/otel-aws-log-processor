@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/divmora/otel-aws-log-processor/compare/v0.6.0...v0.6.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **docker:** install Amazon Linux security fixes in the image ([#71](https://github.com/divmora/otel-aws-log-processor/issues/71)) ([5594c35](https://github.com/divmora/otel-aws-log-processor/commit/5594c35c05b7689b87bedd9149ce82022914f4b4))
+
 ## [0.6.0](https://github.com/divmora/otel-aws-log-processor/compare/v0.5.0...v0.6.0) (2026-11-30)
 
 
