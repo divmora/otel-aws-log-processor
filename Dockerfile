@@ -32,6 +32,12 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH} go build -trimpath -ldflags="-
 # Final stage - use AWS Lambda base image
 FROM public.ecr.aws/lambda/provided:al2023
 
+# Amazon Linux security fixes published after the base image was built. The
+# repositories are locked to the base image's release, hence --releasever.
+# VERSION changes on every build, so this layer never comes from the cache.
+ARG VERSION=dev
+RUN dnf upgrade -y --releasever=latest && dnf clean all && rm -rf /var/cache/dnf
+
 # Copy the binary and optional release signature to Lambda task root
 COPY --from=builder /build/bootstrap ${LAMBDA_TASK_ROOT}/bootstrap
 COPY --from=builder /build/release.sig ${LAMBDA_TASK_ROOT}/release.sig
